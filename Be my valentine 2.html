@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Be My Valentine ❤️</title>
+<style>
+    body {
+        margin: 0;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        overflow: hidden;
+        position: relative;
+    }
+
+    .card {
+        background: white;
+        padding: 40px;
+        border-radius: 25px;
+        text-align: center;
+        box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+        max-width: 400px;
+        position: relative;
+        z-index: 10;
+    }
+
+    h1 {
+        color: #e63946;
+        font-size: 28px;
+        margin-bottom: 10px;
+    }
+
+    p {
+        color: #555;
+        font-size: 16px;
+        margin-bottom: 30px;
+    }
+
+    .buttons {
+        position: relative;
+        height: 100px;
+    }
+
+    button {
+        padding: 12px 25px;
+        border: none;
+        border-radius: 30px;
+        font-size: 16px;
+        cursor: pointer;
+        transition: transform 0.3s ease, background-color 0.3s ease, left 0.3s ease, top 0.3s ease;
+        position: absolute;
+    }
+
+    #yesBtn {
+        background-color: #ff4d6d;
+        color: white;
+        left: 30px;
+    }
+
+    #yesBtn:hover {
+        transform: scale(1.1);
+    }
+
+    #noBtn {
+        right: 30px;
+        width: 80px;
+        height: 40px;
+        border-radius: 20px;
+        background-color: #aaa;
+        color: white;
+        border: none;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        padding: 0;
+        position: absolute;
+    }
+
+    .hidden {
+        display: none;
+    }
+
+    .celebrate {
+        font-size: 22px;
+        color: #ff4d6d;
+        margin-top: 20px;
+        animation: pop 0.6s ease forwards;
+    }
+
+    @keyframes pop {
+        from { transform: scale(0.5); opacity: 0; }
+        to { transform: scale(1); opacity: 1; }
+    }
+
+    #dogGif {
+        margin-top: 20px;
+        width: 100%;
+        height: auto;
+        border-radius: 20px;
+        margin-left: auto;
+        margin-right: auto;
+    }
+</style>
+</head>
+<body>
+
+<div class="card">
+    <h1>Hello Darla! My baby mahal! My lovie! ❤️</h1>
+    <p>
+        Ikaw jud ang ga brighten and gadalag happiness sa akoa, Thankful ko kay always ka naa sa akoa side, and proud jud ko sa imoha baby.
+        I really want to spend this special day with you.
+    </p>
+    <h1>Will you be my Valentine? 💖</h1>
+
+    <div class="buttons">
+        <button id="yesBtn">Yes 💘</button>
+        <button id="noBtn">No ❌</button>
+    </div>
+
+    <div id="response" class="hidden celebrate">
+        You just made me the happiest person alive! ❤️✨
+        <div id="dogGif" class="hidden">
+            <div class="tenor-gif-embed" data-postid="4080574387961670905" data-share-method="host" data-aspect-ratio="1.04184" data-width="100%">
+                <a href="https://tenor.com/view/dog-gif-4080574387961670905">Dog Meme</a> 
+                from <a href="https://tenor.com/search/dog-memes">Dog Memes</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<canvas id="fireworksCanvas" style="position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:0;"></canvas>
+<canvas id="heartsCanvas" style="position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:0;"></canvas>
+
+<script>
+const yesBtn = document.getElementById('yesBtn');
+const noBtn = document.getElementById('noBtn');
+const response = document.getElementById('response');
+const dogGif = document.getElementById('dogGif');
+
+// YES BUTTON CLICK
+yesBtn.addEventListener('click', () => {
+    response.classList.remove('hidden');
+    dogGif.classList.remove('hidden');
+    yesBtn.style.display = 'none';
+    startFireworks();
+    scatterYesGIFs();
+});
+
+// NO BUTTON CLICK
+noBtn.addEventListener('click', () => {
+    scatterNoGIFs();
+});
+
+// SCATTER GIFS FUNCTIONS
+function scatterYesGIFs() {
+    const rect = yesBtn.getBoundingClientRect();
+    for (let i = 0; i < 12; i++) {
+        const gif = document.createElement('img');
+        gif.src = 'https://media.tenor.com/jT2I6WqeOJ0AAAAC/tuff-tuff-baby.gif';
+        gif.style.position = 'fixed';
+        gif.style.width = '60px';
+        gif.style.height = '60px';
+        gif.style.left = rect.left + yesBtn.offsetWidth/2 + 'px';
+        gif.style.top = rect.top + yesBtn.offsetHeight/2 + 'px';
+        gif.style.zIndex = 999;
+        gif.style.transition = 'transform 1s ease, opacity 1s ease';
+        document.body.appendChild(gif);
+
+        const angle = Math.random() * 2 * Math.PI;
+        const dist = 200 + Math.random() * 100;
+        const dx = Math.cos(angle) * dist;
+        const dy = Math.sin(angle) * dist;
+
+        setTimeout(() => { gif.style.transform = `translate(${dx}px, ${dy}px) rotate(${Math.random()*720}deg)`; gif.style.opacity = 0; }, 50);
+        setTimeout(() => gif.remove(), 1200);
+    }
+}
+
+// NO BUTTON SCATTER USING UPLOADED IMAGE
+function scatterNoGIFs() {
+    const rect = noBtn.getBoundingClientRect();
+    const gifURL = '/mnt/data/8ef3621e-c5ea-4198-abd0-f064dd62aac7.png'; // uploaded image
+
+    for (let i = 0; i < 8; i++) {
+        const gif = document.createElement('img');
+        gif.src = gifURL;
+        gif.style.position = 'fixed';
+        gif.style.width = '60px';
+        gif.style.height = '60px';
+        gif.style.left = rect.left + noBtn.offsetWidth / 2 + 'px';
+        gif.style.top = rect.top + noBtn.offsetHeight / 2 + 'px';
+        gif.style.zIndex = 999;
+        gif.style.transition = 'transform 1s ease, opacity 1s ease';
+        document.body.appendChild(gif);
+
+        const angle = Math.random() * 2 * Math.PI;
+        const dist = 150 + Math.random() * 100;
+        const dx = Math.cos(angle) * dist;
+        const dy = Math.sin(angle) * dist;
+
+        setTimeout(() => {
+            gif.style.transform = `translate(${dx}px, ${dy}px) rotate(${Math.random() * 720}deg)`;
+            gif.style.opacity = 0;
+        }, 50);
+
+        setTimeout(() => gif.remove(), 1200);
+    }
+}
+
+// NO BUTTON WOBBLE
+let targetX = noBtn.offsetLeft;
+document.addEventListener('mousemove', (e) => {
+    const rect = noBtn.getBoundingClientRect();
+    const buffer = 80;
+    if (
+        e.clientX > rect.left - buffer &&
+        e.clientX < rect.right + buffer &&
+        e.clientY > rect.top - buffer &&
+        e.clientY < rect.bottom + buffer
+    ) {
+        if (e.clientX > rect.left + rect.width / 2) {
+            targetX = rect.left - (20 + Math.random() * 30);
+        } else {
+            targetX = rect.left + (20 + Math.random() * 30);
+        }
+        targetX = Math.max(10, Math.min(window.innerWidth - rect.width - 10, targetX));
+    }
+});
+
+function animateNoBtn() {
+    const currentX = noBtn.offsetLeft;
+    noBtn.style.left = currentX + (targetX - currentX) * 0.1 + 'px';
+    requestAnimationFrame(animateNoBtn);
+}
+animateNoBtn();
+
+// FIREWORKS
+function startFireworks() {
+    const canvas = document.getElementById('fireworksCanvas');
+    const ctx = canvas.getContext('2d');
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+    let fireworks = [], particles = [];
+    class Firework { constructor(x,y,targetY){this.x=x;this.y=y;this.targetY=targetY;this.speed=4;this.exploded=false;}
+        update(){ if(this.y>this.targetY)this.y-=this.speed; else{this.explode();this.exploded=true;} }
+        explode(){ for(let i=0;i<30;i++) particles.push(new Particle(this.x,this.y)); }
+        draw(){ ctx.beginPath();ctx.arc(this.x,this.y,3,0,Math.PI*2);ctx.fillStyle='white';ctx.fill();}
+    }
+    class Particle{ constructor(x,y){this.x=x;this.y=y;this.speedX=(Math.random()-0.5)*6;this.speedY=(Math.random()-0.5)*6;this.alpha=1;this.color=`hsl(${Math.random()*360},100%,50%)`;}
+        update(){this.x+=this.speedX;this.y+=this.speedY;this.alpha-=0.02;}
+        draw(){ctx.globalAlpha=this.alpha;ctx.beginPath();ctx.arc(this.x,this.y,3,0,Math.PI*2);ctx.fillStyle=this.color;ctx.fill();ctx.globalAlpha=1;}
+    }
+    function animate(){ ctx.clearRect(0,0,canvas.width,canvas.height);
+        if(Math.random()<0.05) fireworks.push(new Firework(Math.random()*canvas.width,canvas.height,Math.random()*canvas.height/2));
+        fireworks.forEach((f,i)=>{f.update();f.draw();if(f.exploded)fireworks.splice(i,1);});
+        particles.forEach((p,i)=>{p.update();p.draw();if(p.alpha<=0)particles.splice(i,1);});
+        requestAnimationFrame(animate);
+    }
+    animate();
+    window.addEventListener('resize',()=>{canvas.width=window.innerWidth;canvas.height=window.innerHeight;});
+}
+
+// HEART PARTICLES
+const heartsCanvas = document.getElementById('heartsCanvas');
+const hCtx = heartsCanvas.getContext('2d');
+heartsCanvas.width = window.innerWidth;
+heartsCanvas.height = window.innerHeight;
+
+let hearts = [];
+class Heart {
+    constructor(){
+        this.x = Math.random()*window.innerWidth;
+        this.y = window.innerHeight + 20;
+        this.size = 10 + Math.random()*10;
+        this.speed = 0.5 + Math.random()*1.5;
+        this.alpha = 0.3 + Math.random()*0.7;
+        this.drift = (Math.random()-0.5)*0.5;
+    }
+    update(){
+        this.y -= this.speed;
+        this.x += this.drift;
+        if(this.y<-20){ this.y = window.innerHeight+20; this.x=Math.random()*window.innerWidth;}
+    }
+    draw(){
+        const s = this.size;
+        hCtx.save();
+        hCtx.globalAlpha = this.alpha;
+        hCtx.fillStyle = '#ff4d6d';
+        hCtx.beginPath();
+        hCtx.moveTo(this.x, this.y);
+        hCtx.bezierCurveTo(this.x, this.y-s/2, this.x-s, this.y-s/2, this.x-s, this.y);
+        hCtx.bezierCurveTo(this.x-s, this.y+s/2, this.x, this.y+s, this.x, this.y+s*1.5);
+        hCtx.bezierCurveTo(this.x, this.y+s, this.x+s, this.y+s/2, this.x+s, this.y);
+        hCtx.bezierCurveTo(this.x+s, this.y-s/2, this.x, this.y-s/2, this.x, this.y);
+        hCtx.fill();
+        hCtx.restore();
+    }
+}
+
+for(let i=0;i<50;i++){hearts.push(new Heart());}
+
+function animateHearts(){
+    hCtx.clearRect(0,0,heartsCanvas.width,heartsCanvas.height);
+    hearts.forEach(h=>{h.update();h.draw();});
+    requestAnimationFrame(animateHearts);
+}
+animateHearts();
+
+window.addEventListener('resize',()=>{heartsCanvas.width=window.innerWidth;heartsCanvas.height=window.innerHeight;});
+</script>
+
+<script type="text/javascript" async src="https://tenor.com/embed.js"></script>
+</body>
+</html>
